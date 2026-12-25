@@ -1,0 +1,55 @@
+name: Perbarui dan tayangkan halaman
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Jam UTC. WIB = UTC + 7.
+    - cron: '7 */3 * * *'      # tiap 3 jam
+    - cron: '47 11 * * *'      # 18.47 WIB, setelah jadwal tayang 18.30
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: halaman
+  cancel-in-progress: false
+
+jobs:
+  halaman:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.tayang.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ambil daftar video
+        run: node skrip/perbarui.mjs
+      - name: Simpan perubahan
+        id: simpan
+        run: |
+          git add situs
+          if git diff --cached --quiet; then
+            echo "berubah=tidak" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Perbarui daftar video"
+            git push
+            echo "berubah=ya" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'schedule' || steps.simpan.outputs.berubah == 'ya'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'schedule' || steps.simpan.outputs.berubah == 'ya'
+        with:
+          path: situs
+      - id: tayang
+        uses: actions/deploy-pages@v4
+        if: github.event_name != 'schedule' || steps.simpan.outputs.berubah == 'ya'
