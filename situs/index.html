@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sing Penting Ngaji</title>
+<meta name="claude:search" content="Halaman tautan (link in bio) interaktif Sing Penting Ngaji. Pengunjung membuka pintu untuk membaca satu bekal ayat atau hadis, memilih eBook dan kitab, menyusun pesan WhatsApp, menyaring video, dan menghitung zikir dengan tasbih digital. Tampilannya hijau teal dengan aksen kuning dan tepi kertas sobek.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--teal:#056b5b;--tua:#0a4038;--kuning:#ffd60a;--bg:light-dark(#fff,#0b2a25);--ink:light-dark(#10302a,#eef7f4);--soft:light-dark(#e3f1ed,#123c35);--line:light-dark(#b9d6cf,#2a5a51)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 clamp(34px,5.6vw,52px)/1.08 Anton,Impact,sans-serif;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:800}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:3px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}
+.in{max-width:1120px;margin:auto}
+.teal{background:var(--teal);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border:0;border-radius:10px;background:var(--kuning);color:#10302a;font-weight:800;text-decoration:none;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.lead{margin-top:12px;max-width:58ch}
+
+/* pembuka */
+#atas{padding-top:20px;padding-bottom:70px}
+.brand{display:flex;align-items:center;gap:12px;font:400 24px/1 Anton,Impact,sans-serif}
+.brand img{width:52px;height:52px;border-radius:50%}
+.hero{display:grid;gap:26px;margin-top:26px}
+.hero .row{margin-top:22px}
+.sos{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:16px}
+.sos a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-underline-offset:4px}
+#pintu{position:relative;width:min(100%,430px);aspect-ratio:43/46;margin:auto;padding:0;border:0;background:none;display:block;perspective:1100px}
+.kusen{position:absolute;inset:0;background:#f4ead0;clip-path:url(#lengkung)}
+.lubang{position:absolute;inset:4.5% 5% 0;clip-path:url(#lengkung);overflow:hidden;background:var(--langit)}
+.lubang svg{position:absolute;inset:0;width:100%;height:100%}
+.daun{position:absolute;top:0;bottom:0;width:50.2%;background:#0c5a4c;transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
+.daun svg{width:100%;height:100%;display:block}
+.daun.l{left:0;transform-origin:left;transform:rotateY(-38deg)}
+.daun.r{right:0;transform-origin:right;transform:rotateY(38deg)}
+.buka .l{transform:rotateY(-86deg)}.buka .r{transform:rotateY(86deg)}
+.tutup .l,.tutup .r{transform:none}
+.bekal{position:absolute;inset:30% 14% auto;color:#10302a;background:#fffdf4;border-radius:12px;padding:16px;font-size:clamp(14px,3.7vw,16px);line-height:1.45;font-weight:600;opacity:0;transform:translateY(16px);transition:.5s;box-shadow:0 8px 0 #0a403833}
+.bekal small{display:block;margin-top:8px;font-size:13px;font-weight:800;color:#056b5b}
+.buka .bekal{opacity:1;transform:none;transition-delay:.45s}
+.ajak{display:block;text-align:center;margin-top:12px;font-weight:700}
+.sobek{display:block;width:100%;height:34px;margin-top:-33px;position:relative;fill:var(--bg)}
+
+/* produk */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.chips button{min-height:44px;padding:8px 16px;border-radius:99px;border:2px solid var(--line);background:transparent;font-weight:700}
+.chips [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.rak{display:grid;gap:18px}
+.prod{display:grid;grid-template-rows:auto 1fr;border-radius:16px;overflow:hidden;background:var(--soft);transition:opacity .3s,transform .3s}
+.prod.redup{opacity:.38;transform:scale(.97)}
+.pajang{height:250px;display:grid;place-items:center;background:var(--c);perspective:800px}
+.buku{height:200px;aspect-ratio:.71;border-radius:3px 6px 6px 3px;transform:rotateY(-20deg);transition:transform .45s;box-shadow:12px 12px 0 #0003;overflow:hidden;background:#fff}
+.prod:hover .buku{transform:rotateY(0) scale(1.05)}
+.buku>*{width:100%;height:100%;display:block;object-fit:cover}
+.isi{padding:20px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.harga{font:400 26px/1 Anton,Impact,sans-serif}
+.isi .btn{margin-top:auto}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+details ul{margin:0 0 8px;padding-left:20px}
+
+/* pesan */
+.pesan{display:grid;gap:28px}
+form{display:grid;gap:16px}
+label{font-weight:700;display:grid;gap:6px}
+select,input{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:2px solid #ffffff80;background:#0a4038;color:#fff;font-size:16px}
+.jml{display:grid;grid-template-columns:48px 1fr 48px;gap:8px}
+.jml button{border:2px solid #ffffff80;border-radius:10px;background:none;font-size:22px;font-weight:800}
+.jml input{text-align:center}
+.wa{background:#0a4038;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.gelembung{background:#d9fdd3;color:#10302a;border-radius:14px 14px 2px 14px;padding:14px 16px;white-space:pre-line;margin-left:8%;overflow-wrap:anywhere}
+
+/* video */
+.vid{display:grid;gap:26px}
+.utama{text-decoration:none;display:block}
+.utama img{border-radius:14px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.utama h3{margin-top:14px}
+.daftar a{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;min-height:64px;padding:12px 0;border-bottom:2px solid var(--line);text-decoration:none;font-weight:700;line-height:1.35}
+.daftar a:hover span,.utama:hover h3{text-decoration:underline;text-underline-offset:4px}
+.daftar svg{width:40px;height:40px}
+
+/* tasbih */
+.tas{display:grid;gap:28px;align-items:center}
+.tas .chips button{border-color:#ffffff80}.tas .chips [aria-pressed=true]{background:var(--kuning);border-color:var(--kuning);color:#10302a}
+#butir{width:min(100%,340px);aspect-ratio:1;margin:auto;border:0;background:none;padding:0;display:block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#butir svg{width:100%;height:100%;overflow:visible}
+#butir circle{transition:fill .15s}
+
+.dukung{display:grid;gap:26px;align-items:center}
+.dukung img{width:210px;border-radius:12px;background:#fff;padding:10px}
+footer{background:var(--tua);color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+#salin{min-height:44px}
+@media(max-width:480px){.hero .btn{padding:10px 14px;flex:1 1 auto}.sos{gap:0 14px;font-size:15px;margin-top:8px}.hero{gap:14px;margin-top:20px}}
+@media(min-width:700px){.hero{grid-template-columns:1fr 1fr;align-items:center}.rak{grid-template-columns:repeat(3,minmax(0,1fr))}.pesan,.vid,.tas{grid-template-columns:1fr 1fr}.dukung{grid-template-columns:auto 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lengkung" clipPathUnits="objectBoundingBox"><path d="M0 1V.46C0 .24 .3 .17 .5 0C.7 .17 1 .24 1 .46V1Z"/></clipPath></svg>
+
+<header class="band teal" id="atas"><div class="in">
+  <div class="brand"><img src="img/logo.png" alt="Logo SPN">Sing Penting Ngaji</div>
+  <div class="hero">
+    <div>
+      <h1>Jembatan ilmu dari para guru</h1>
+      <p class="lead"><span id="salam">Assalamualaikum.</span> Di sini ada video kisah ulama, kitab, dan eBook dari Sing Penting Ngaji.</p>
+      <div class="row"><a class="btn" href="#produk">Kitab dan eBook</a><a class="btn alt" href="#video">Tonton video</a></div>
+      <nav class="sos" aria-label="Media sosial" id="sos"></nav>
+    </div>
+    <div>
+      <button id="pintu" aria-label="Buka pintu untuk membaca bekal hari ini">
+        <span class="kusen"></span>
+        <span class="lubang">
+          <svg viewBox="0 0 390 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <circle id="surya" cx="195" cy="215" r="46" fill="#fff3b8"/>
+            <path d="M0 330Q90 290 190 322T390 300V440H0Z" fill="#2f8f7c"/>
+            <path d="M95 440V350H128C128 312 172 300 195 268C218 300 262 312 262 350H295V440Z" fill="#0f5c4d"/>
+            <path d="M195 268V248" stroke="#ffd60a" stroke-width="5"/><path d="M62 440V290L74 266L86 290V440ZM304 440V290L316 266L328 290V440Z" fill="#0a4038"/>
+            <path d="M180 440V398Q195 376 210 398V440ZM128 420V392Q138 376 148 392V420ZM242 420V392Q252 376 262 392V420Z" fill="#ffe58a"/>
+          </svg>
+          <span class="bekal" aria-live="polite"><span id="ayat"></span><small id="sumber"></small></span>
+          <span class="daun l"></span><span class="daun r"></span>
+        </span>
+      </button>
+      <span class="ajak" id="ajak">Ketuk pintunya, ambil satu bekal</span>
+    </div>
+  </div>
+</div></header>
+<svg class="sobek" id="sobek" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<main>
+<section class="band" id="produk"><div class="in">
+  <h2>Lagi mencari apa?</h2>
+  <div class="chips" id="cari"></div>
+  <div class="rak" id="rak"></div>
+</div></section>
+
+<section class="band teal" id="pesan"><div class="in pesan">
+  <div>
+    <h2>Pesan kitab lewat WhatsApp</h2>
+    <p class="lead">Isi tiga kolom ini, pesannya tersusun sendiri. Harga, stok, dan ongkir dijawab langsung oleh admin.</p>
+    <form id="form" style="margin-top:22px">
+      <label for="kitab">Kitab<select id="kitab"><option>Kitab Al-Imdad</option><option>Al-Qur'an Gus Baha</option></select></label>
+      <div><label for="jumlah">Jumlah</label><div class="jml" style="margin-top:6px"><button type="button" id="kurang" aria-label="Kurangi">−</button><input id="jumlah" inputmode="numeric" value="1"><button type="button" id="tambah" aria-label="Tambah">+</button></div></div>
+      <label for="kota">Kota tujuan (boleh kosong)<input id="kota" maxlength="60" autocomplete="off" placeholder="Contoh: Martapura"></label>
+    </form>
+  </div>
+  <div class="wa">
+    <strong>Isi pesanmu</strong>
+    <div class="gelembung" id="teks" aria-live="polite"></div>
+    <a class="btn" id="kirim" href="https://wa.me/6285732268291">Buka WhatsApp</a>
+    <span>Nomor admin: 0857-3226-8291</span>
+  </div>
+</div></section>
+
+<section class="band" id="video"><div class="in">
+  <h2>Tonton kisah para ulama</h2>
+  <div class="chips" id="tema"></div>
+  <div class="vid">
+    <a class="utama" id="utama" href="https://youtube.com/@SingPentingNgaji"><img src="img/terbaru.jpg" width="1280" height="720" alt=""><h3 id="judul">Video terbaru Sing Penting Ngaji</h3><p id="tanggal"></p></a>
+    <div><div class="daftar" id="daftar"></div><a class="btn" style="margin-top:20px" href="https://youtube.com/@SingPentingNgaji?sub_confirmation=1">Subscribe di YouTube</a></div>
+  </div>
+</div></section>
+
+<section class="band teal" id="tasbih"><div class="in tas">
+  <div>
+    <h2>Zikir sebentar sebelum pergi</h2>
+    <p class="lead">Ketuk tasbihnya untuk menghitung. Satu putaran 33 butir, dan hitungannya tersimpan di perangkatmu.</p>
+    <div class="chips" id="zikir"></div>
+    <button class="btn alt" id="ulang">Ulang dari nol</button>
+  </div>
+  <button id="butir" aria-label="Hitung satu zikir"></button>
+</div></section>
+
+<section class="band" id="dukung"><div class="in dukung">
+  <img src="img/qr.png" width="480" height="480" alt="Kode QR Saweria Sing Penting Ngaji">
+  <div><h2>Bantu kanal ini terus berjalan</h2><p class="lead" style="margin-bottom:20px">Dukunganmu membantu kami membuat video kisah ulama berikutnya. Pindai kode QR, atau ketuk tombol ini dari HP.</p><a class="btn" href="https://saweria.co/SingPentingNgaji">Dukung lewat Saweria</a></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+  <div class="brand"><img src="img/logo.png" alt="">Sing Penting Ngaji</div>
+  <a href="mailto:singpentingngaji123@gmail.com">singpentingngaji123@gmail.com</a>
+  <button class="btn alt" id="salin">Salin tautan halaman</button>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), LYNK='https://lynk.id/singpentingngaji';
+const simpan=(k,v)=>{try{localStorage.setItem(k,v)}catch{}}, ambil=k=>{try{return localStorage.getItem(k)}catch{return null}};
+
+/* ===== DATA: ubah produk dan tautan di sini ===== */
+const sosmed=[['YouTube','https://youtube.com/@SingPentingNgaji'],['Instagram','https://instagram.com/singpentingngaji123'],['TikTok','https://tiktok.com/@singpentingngaji123_'],['Facebook','https://facebook.com/singpentingngaji123']];
+const bekal=[
+ ['Siapa yang menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan menuju surga.','HR. Muslim'],
+ ['Sebaik-baik kalian adalah yang belajar Al-Qur\'an dan mengajarkannya.','HR. Bukhari'],
+ ['Ya Tuhanku, tambahkanlah ilmu kepadaku.','QS. Taha: 114'],
+ ['Sesungguhnya beserta kesulitan ada kemudahan.','QS. Al-Insyirah: 6'],
+ ['Amalan yang paling dicintai Allah adalah yang terus-menerus, walaupun sedikit.','HR. Bukhari dan Muslim'],
+ ['Ingatlah kepada-Ku, niscaya Aku ingat kepadamu.','QS. Al-Baqarah: 152']];
+const sampulMagnet=`<svg viewBox="0 0 142 200" role="img" aria-label="Sampul eBook Magnet Rezeki Jalur Langit"><path fill="#f7f4ea" d="M0 0h142v200H0z"/><g fill="#0f5c4d" font-family="Anton,Impact,sans-serif" font-size="21" text-anchor="middle"><text x="71" y="31">Magnet</text><text x="71" y="54">Rezeki</text><text x="71" y="77">Jalur Langit</text></g><path d="M46 176V122Q46 108 71 94Q96 108 96 122V176Z" fill="#ffdf7e"/><circle cx="71" cy="146" r="11" fill="#fffbe6"/><path d="M46 176V120L27 112V184ZM96 176V120L115 112V184Z" fill="#0f5c4d"/><path d="M41 170V128L32 124V174ZM101 170V128L110 124V174Z" fill="none" stroke="#e0c66a" stroke-width="1.5"/></svg>`;
+const sampulImdad=`<svg viewBox="0 0 142 200" role="img" aria-label="Ilustrasi sampul Kitab Al-Imdad"><path fill="#1b2350" d="M0 0h142v200H0z"/><path fill="#a3222b" d="M10 10h122v180H10z"/><path d="M10 10h122v180H10z" fill="none" stroke="#e2bf62" stroke-width="3"/><path d="M71 20Q82 38 104 42Q122 50 122 76V124Q122 150 104 158Q82 162 71 180Q60 162 38 158Q20 150 20 124V76Q20 50 38 42Q60 38 71 20Z" fill="#1b2350" stroke="#e2bf62" stroke-width="2.5"/><text x="71" y="104" fill="#f0d27c" font-size="33" font-weight="700" text-anchor="middle" font-family="'Traditional Arabic','Amiri','Times New Roman',serif">الإمداد</text><path d="M50 124h42" stroke="#e2bf62" stroke-width="2"/></svg>`;
+const produk=[
+ {n:'Magnet Rezeki Jalur Langit',c:'#d9b84a',t:['baca'],s:sampulMagnet,h:'Rp19.000',d:'eBook berisi amalan sederhana seputar rezeki, dengan bahasa yang mudah dipahami.',l:['Makna rezeki yang lebih luas dari angka di rekening','Istighfar, syukur, sedekah Subuh, dan Dhuha','Silaturahmi dan berbakti kepada orang tua','Adab mencari nafkah yang halal'],b:'Beli eBook',u:LYNK+'/drj1yogorgeg'},
+ {n:'Kitab Al-Imdad',c:'#c9575c',t:['kitab'],s:sampulImdad,h:'Tanya harga',d:'Kitab kumpulan wirid dan doa, edisi cetak original.',b:'Pesan kitab ini',k:0},
+ {n:'Al-Qur\'an Gus Baha',c:'#4d7fc4',t:['kitab','quran'],s:'<img src="img/mushaf.jpg" alt="Sampul Qur\'an Karim dan Terjemahan Artinya">',h:'Tanya harga',d:'Qur\'an Karim dan Terjemahan Artinya terbitan UII. Nama Gus Baha tercantum di tim ahli dan koreksi mushafnya.',b:'Pesan mushaf ini',k:1}];
+const cari=[['semua','Lihat semua'],['baca','eBook'],['kitab','Kitab cetak'],['quran','Al-Qur\'an']];
+/* Daftar video dibaca dari videos.json, yang diperbarui otomatis dari YouTube. */
+const tema=[['semua','Semua'],['sekumpul','Abah Guru Sekumpul'],['gusbaha','Gus Baha'],['lain','Kisah lain']];
+const zikir=['Subhanallah','Alhamdulillah','Allahu Akbar','Astaghfirullah'];
+
+/* tombol pilihan */
+const chips=(el,arr,on)=>{el.innerHTML=arr.map(([k,t],i)=>`<button type="button" data-k="${k}" aria-pressed="${!i}">${t}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;pilih(el,b.dataset.k);on(b.dataset.k)}};
+const pilih=(el,k)=>{for(const x of el.children)x.setAttribute('aria-pressed',x.dataset.k===String(k))};
+
+$('sos').innerHTML=sosmed.map(([n,u])=>`<a href="${u}">${n}</a>`).join('');
+
+/* langit mengikuti jam pengunjung */
+const jam=new Date().getHours();
+const [salam,langit,sy]=jam<4||jam>=19?['Selamat malam','linear-gradient(#0d2350,#3c5a94)',150]:jam<11?['Selamat pagi','linear-gradient(#8fd0dc,#ffe3a1)',215]:jam<15?['Selamat siang','linear-gradient(#4fb3d9,#c9edf2)',120]:['Selamat sore','linear-gradient(#e8825a,#ffd68a)',240];
+$('salam').textContent=`Assalamualaikum. ${salam}.`;
+$('pintu').style.setProperty('--langit',langit);$('surya').setAttribute('cy',sy);
+
+/* pintu */
+const bintang=(x,y,r)=>`<path d="${[0,45].map(a=>{const p=[0,1,2,3].map(i=>{const t=(a+i*90)*Math.PI/180;return (x+r*Math.cos(t)).toFixed(1)+' '+(y+r*Math.sin(t)).toFixed(1)});return 'M'+p.join('L')+'Z'}).join('')}"/>`;
+const ukir=k=>`<svg viewBox="0 0 195 440" preserveAspectRatio="none"><path fill="#0f6b5a" d="M0 0h195v440H0z"/><g fill="none" stroke="#e2c56a" stroke-width="2.5"><path d="M16 150h163v270H16z"/>${[0,1,2].map(r=>[0,1].map(c=>bintang(57+c*81,195+r*90,36)+bintang(57+c*81,195+r*90,17)).join('')).join('')}</g><path d="M${k?4:191} 0V440" stroke="#0a4038" stroke-width="8"/><circle cx="${k?22:173}" cy="285" r="9" fill="#ffd60a"/></svg>`;
+document.querySelector('.daun.l').innerHTML=ukir(0);document.querySelector('.daun.r').innerHTML=ukir(1);
+let ke=new Date().getDate()%bekal.length;
+const isiBekal=()=>{$('ayat').textContent=bekal[ke][0];$('sumber').textContent=bekal[ke][1];ke=(ke+1)%bekal.length};
+let sibuk=false;
+$('pintu').onclick=()=>{if(sibuk)return;const p=$('pintu');
+ const buka=()=>{isiBekal();p.className='buka';$('ajak').textContent='Ketuk lagi untuk bekal yang lain';sibuk=false};
+ if(p.className==='buka'){sibuk=true;p.className='tutup';setTimeout(buka,900)}else buka()};
+
+/* tepi kertas sobek */
+{let d='M0 34',x=0,i=0;while(x<1200){d+=`L${x} ${(12+9*Math.sin(i*1.7)+6*Math.sin(i*4.3)).toFixed(1)}`;x+=9+(i*7%13);i++}$('sobek').innerHTML=`<path d="${d}L1200 14V34Z"/>`}
+
+/* produk */
+$('rak').innerHTML=produk.map(p=>`<article class="prod" data-t="semua ${p.t.join(' ')}"><div class="pajang" style="--c:${p.c}"><div class="buku">${p.s}</div></div><div class="isi"><h3>${p.n}</h3><span class="harga">${p.h}</span><p>${p.d}</p>${p.l?`<details><summary>Lihat isi eBook</summary><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}<a class="btn" href="${p.u||'#pesan'}"${p.k==null?'':` data-kitab="${p.k}"`}>${p.b}</a></div></article>`).join('');
+chips($('cari'),cari,k=>{for(const a of $('rak').children)a.classList.toggle('redup',!a.dataset.t.split(' ').includes(k));
+ if(k!=='semua')$('rak').querySelector('.prod:not(.redup)').scrollIntoView({block:'nearest'})});
+$('rak').addEventListener('click',e=>{const a=e.target.closest('[data-kitab]');if(a){$('kitab').selectedIndex=+a.dataset.kitab;susun()}});
+
+/* pesan WhatsApp */
+const jumlah=()=>Math.min(999,Math.max(1,parseInt($('jumlah').value,10)||1));
+const susun=()=>{const kota=$('kota').value.trim();
+ const t=`Assalamualaikum, saya mau pesan:\n${$('kitab').value}\nJumlah: ${jumlah()}${kota?`\nKota tujuan: ${kota}`:''}\n\nMohon info harga dan ongkirnya.`;
+ $('teks').textContent=t;$('kirim').href='https://wa.me/6285732268291?text='+encodeURIComponent(t)};
+const ganti=n=>{$('jumlah').value=Math.min(999,Math.max(1,jumlah()+n));susun()};
+$('kurang').onclick=()=>ganti(-1);$('tambah').onclick=()=>ganti(1);
+$('form').oninput=susun;$('jumlah').onblur=()=>ganti(0);$('form').onsubmit=e=>e.preventDefault();
+
+/* video */
+const aman=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let video=[];
+const tampil=k=>{const v=video.slice(1).filter(v=>k==='semua'||v.tema===k).slice(0,6);
+ $('daftar').innerHTML=v.map(v=>`<a href="https://youtu.be/${aman(v.id)}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#056b5b"/><path d="M15 11v18l15-9z" fill="#ffd60a"/></svg><span>${aman(v.judul)}</span></a>`).join('')||'<p>Lihat semua video langsung di kanal YouTube kami.</p>'};
+chips($('tema'),tema,tampil);
+fetch('videos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{if(!Array.isArray(d)||!d.length)throw 0;video=d;const u=d[0];
+ $('utama').href='https://youtu.be/'+encodeURIComponent(u.id);$('judul').textContent=u.judul;
+ $('tanggal').textContent='Video terbaru, '+new Date(u.tgl).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ tampil($('tema').querySelector('[aria-pressed=true]').dataset.k)}).catch(()=>tampil('semua'));
+
+/* tasbih */
+let z=0,hit=[0,0,0,0];
+try{const s=JSON.parse(ambil('spn-tasbih'));if(Array.isArray(s)&&s.length===4)hit=s.map(n=>Math.max(0,n|0))}catch{}
+$('butir').innerHTML=`<svg viewBox="0 0 340 340" aria-hidden="true"><circle cx="170" cy="170" r="138" fill="none" stroke="#ffffff66" stroke-width="2"/>${Array.from({length:33},(_,i)=>{const a=(i/33*360-90)*Math.PI/180;return `<circle class="b" cx="${(170+138*Math.cos(a)).toFixed(1)}" cy="${(170+138*Math.sin(a)).toFixed(1)}" r="11.5"/>`}).join('')}<text id="angka" x="170" y="190" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="92"></text><text id="lafal" x="170" y="226" text-anchor="middle" fill="#fff" font-size="19" font-weight="700"></text><text id="putar" x="170" y="100" text-anchor="middle" fill="#ffd60a" font-size="17" font-weight="700"></text></svg>`;
+const butir=[...document.querySelectorAll('#butir .b')];
+const gambar=()=>{const n=hit[z],m=n?(n-1)%33+1:0,p=Math.floor(n/33);butir.forEach((b,i)=>b.setAttribute('fill',i<m?'#ffd60a':'#0a4038'));
+ $('angka').textContent=m;$('lafal').textContent=zikir[z];$('putar').textContent=p?`${p} putaran selesai`:'';$('butir').setAttribute('aria-label',`Hitung ${zikir[z]}, sekarang ${n}`);simpan('spn-tasbih',JSON.stringify(hit))};
+chips($('zikir'),zikir.map((t,i)=>[i,t]),k=>{z=+k;gambar()});
+$('butir').onclick=()=>{hit[z]++;if(hit[z]%33===0)try{navigator.vibrate?.(80)}catch{}gambar()};
+$('ulang').onclick=()=>{hit[z]=0;gambar()};gambar();
+
+/* salin tautan */
+$('salin').onclick=async()=>{const u=location.protocol.startsWith('http')&&!/claude|localhost/.test(location.hostname)?location.href.split('#')[0]:LYNK;
+ try{await navigator.clipboard.writeText(u);$('salin').textContent='Tautan tersalin'}catch{$('salin').textContent=u.replace('https://','')}setTimeout(()=>$('salin').textContent='Salin tautan halaman',2500)};
+
+/* isian tetap ada saat halaman diperbarui */
+const hot=window.claude?.hot,mulai=s=>{if(s?.f){$('kitab').selectedIndex=s.f[0];$('jumlah').value=s.f[1];$('kota').value=s.f[2]}susun()};
+hot?.snapshot?.(()=>({f:[$('kitab').selectedIndex,$('jumlah').value,$('kota').value]}));
+hot?.ready?hot.ready(mulai):mulai(hot?.data);
+susun();
+}
+</script>
+</body>
+</html>
